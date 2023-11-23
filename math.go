@@ -7,8 +7,6 @@ import (
 	"math"
 	"os"
 	"sort"
-
-	//"strings"
 	"strconv"
 )
 
@@ -42,6 +40,10 @@ func Open_Read_File(s string) []string {
 	for fileScanner.Scan() {
 		tab = append(tab, fileScanner.Text())
 	}
+	if len(tab) == 0 {
+		fmt.Println("le fichier est vide")
+		os.Exit(0)
+	}
 
 	return tab
 }
@@ -49,6 +51,10 @@ func String_to_Float64(s []string) []float64 {
 	var tabfloat64 []float64
 	for _, val := range s {
 		nbr, err := strconv.Atoi(val)
+		if err != nil {
+			fmt.Println(err.Error())
+			os.Exit(0)
+		}
 		if err == nil {
 			tabfloat64 = append(tabfloat64, float64(nbr))
 
