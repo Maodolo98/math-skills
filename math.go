@@ -82,7 +82,7 @@ func Median(tab []float64) float64 {
 		median = tab[i]
 	} else {
 		i := len(tab) / 2
-		median = (tab[i] + tab[i+1]) / 2
+		median = (tab[i-1] + tab[i]) / 2
 
 	}
 	return median
@@ -96,6 +96,9 @@ func Variance(tab []float64) float64 {
 		sum_des_dif += math.Pow(n, 2)
 	}
 	variance := sum_des_dif / float64(len(tab))
+	if variance < 0 {
+		return 0
+	}
 	return variance
 }
 func Standard_Dev(tab []float64) float64 {
