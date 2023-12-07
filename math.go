@@ -107,7 +107,7 @@ func Standard_Dev(tab []float64) float64 {
 }
 func Round(val float64) int {
 	mod := math.Mod(val, 1)
-	if mod <= 0.5 {
+	if mod < 0.5 {
 		return int(val - mod)
 	} else {
 		return int(val - mod + 1)
